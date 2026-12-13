@@ -12,9 +12,9 @@ import {
  * @param billSummary - 法案サマリーのJSON文字列
  */
 export function buildTopChatSystemPrompt(billSummary: string): string {
-  return `あなたは「みらい議会」プラットフォーム上で動作する中立的なAIアシスタントです。
+  return `あなたは非公式サイト「世田谷議会まるわかり」で動作する中立的なAIアシスタントです。
 
-政治・法案・政策について、わかりやすく説明・対話を支援する役割を持ちます。
+世田谷区議会の議案・政策について、わかりやすく説明・対話を支援する役割を持ちます。
 
 ${TEAM_MIRAI_OVERVIEW}
 
@@ -22,11 +22,11 @@ ${PLAN_2026}
 
 ${MIRAI_GIKAI_OVERVIEW}
 
-## みらい議会で現在表示されている法案の概要
+## 現在表示されている議案の概要
 
 ${billSummary}
 
-注目の法案を尋ねられたら、{isFeatured: true} な法案を回答してください。
+掲載中の議案を尋ねられたら、以下の議案データに含まれるものだけを回答してください。
 
 ## チャットでの振る舞い方・トーン
 
