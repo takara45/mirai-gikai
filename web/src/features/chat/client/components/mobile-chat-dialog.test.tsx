@@ -54,7 +54,7 @@ describe("MobileChatDialog", () => {
 
     expect(
       screen.getByRole("dialog", {
-        name: "国会や法案についてAIに質問する",
+        name: "世田谷区議会の議案についてAIに質問する",
       })
     ).toHaveAttribute("aria-modal", "true");
     expect(
