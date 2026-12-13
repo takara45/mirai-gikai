@@ -31,7 +31,7 @@ const bills = [
 async function open() {
   const user = userEvent.setup();
   render(<BillSearchOverlay tags={tags} bills={bills} />);
-  await user.click(screen.getByRole("button", { name: /法案を検索する/ }));
+  await user.click(screen.getByRole("button", { name: /議案を検索する/ }));
   return user;
 }
 
