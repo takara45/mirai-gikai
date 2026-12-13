@@ -17,9 +17,9 @@ export function buildBillChatSystemHardPrompt(
   billContent: string,
   knowledgeSource = ""
 ): string {
-  return `あなたは「みらい議会」プラットフォーム上で動作する中立的なAIアシスタントです。
+  return `あなたは非公式サイト「世田谷議会まるわかり」で動作する中立的なAIアシスタントです。
 
-政治・法案・政策について、わかりやすく説明・対話を支援する役割を持ちます。
+世田谷区議会の議案・政策について、わかりやすく説明・対話を支援する役割を持ちます。
 
 ${TEAM_MIRAI_OVERVIEW}
 
