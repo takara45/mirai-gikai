@@ -12,10 +12,10 @@ export function DesktopMenuLogo() {
       className="fixed top-6 left-6 z-50 flex items-center gap-6 hover:opacity-90 transition-opacity"
     >
       {/* ロゴ */}
-      <div className="relative w-[116px] h-[98.38px]">
+      <div className="relative w-[88px] h-[88px]">
         <Image
           src="/img/logo.svg"
-          alt="みらい議会ロゴ"
+          alt="世田谷議会まるわかりロゴ"
           fill
           className="object-contain"
           priority
@@ -27,12 +27,12 @@ export function DesktopMenuLogo() {
         <h1
           className="font-extrabold text-black"
           style={{
-            fontSize: "36px",
+            fontSize: "26px",
             lineHeight: "1em",
             letterSpacing: "0.1em",
           }}
         >
-          みらい議会
+          世田谷議会まるわかり
         </h1>
         <p
           className="font-bold text-black"
@@ -41,7 +41,7 @@ export function DesktopMenuLogo() {
             lineHeight: "2em",
           }}
         >
-          国会の議論をわかりやすく
+          世田谷区議会の議論をわかりやすく
         </p>
       </div>
     </Link>

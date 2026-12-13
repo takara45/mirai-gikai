@@ -30,12 +30,12 @@ export function Footer() {
 function FooterLogoSection() {
   return (
     <div className="flex flex-col items-center text-center mb-9">
-      <Link href={routes.home()} aria-label="みらい議会 トップページ">
+      <Link href={routes.home()} aria-label="世田谷議会まるわかり トップページ">
         <Image
           src="/img/logo.svg"
-          alt="みらい議会"
-          width={150}
-          height={128}
+          alt="世田谷議会まるわかり"
+          width={72}
+          height={72}
           className="h-auto"
         />
       </Link>
@@ -102,8 +102,9 @@ function FooterPolicies() {
 
 function FooterCopyright() {
   return (
-    <div className="text-center text-sm font-medium text-slate-800">
-      © 2025 Team Mirai All rights Reserved
+    <div className="text-center text-xs leading-relaxed text-slate-800">
+      <p>これは政党チームみらいが運営しているものではありません。</p>
+      <p>世田谷区議会の公式サイトでもありません。</p>
     </div>
   );
 }

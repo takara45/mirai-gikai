@@ -78,6 +78,19 @@ export async function BillDetailLayout({
           </div>
 
           <BillContent bill={bill} />
+          {bill.shugiin_url && (
+            <p className="mt-6 text-sm">
+              出典：
+              <a
+                href={bill.shugiin_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 text-primary-accent"
+              >
+                世田谷区議会の公式資料
+              </a>
+            </p>
+          )}
         </Container>
       </BillDetailClient>
 

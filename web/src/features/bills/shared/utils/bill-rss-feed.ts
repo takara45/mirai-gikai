@@ -12,9 +12,9 @@ export const BILLS_FEED_PATH = "/feed.xml";
 /** フィードに載せる議案の上限。RSSリーダーは新しい順に数十件あれば足りる */
 export const BILLS_FEED_LIMIT = 50;
 
-export const BILLS_FEED_TITLE = "みらい議会 新着議案";
+export const BILLS_FEED_TITLE = "世田谷議会まるわかり 新着議案";
 const FEED_DESCRIPTION =
-  "みらい議会で新しく公開された議案の解説と、議案の審議状況の変化をお届けします";
+  "世田谷区議会で新しく公開された議案の解説と、議案の審議状況の変化をお届けします";
 
 export type FeedBill = Pick<
   BillWithContent,

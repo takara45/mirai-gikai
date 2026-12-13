@@ -107,15 +107,15 @@
   --color-mirai-progress-fill: #a9e89d;
 
   /* Gradient endpoints */
-  --color-mirai-gradient-start: #64d8c6;
-  --color-mirai-gradient-end: #bcecd3;
+  --color-mirai-gradient-start: #fdba74;
+  --color-mirai-gradient-end: #ffedd5;
 
   /* Team Mirai brand (party design system) */
-  --color-mirai-brand-teal: #30bca7;
-  --color-mirai-brand-teal-hover: #089781;
-  --color-mirai-brand-teal-deep: #17594f;
-  --color-mirai-brand-teal-ink: #0b4036;
-  --color-mirai-brand-mint: #e2f6f3;
+  --color-mirai-brand-teal: #ea580c;
+  --color-mirai-brand-teal-hover: #c2410c;
+  --color-mirai-brand-teal-deep: #9a3412;
+  --color-mirai-brand-teal-ink: #7c2d12;
+  --color-mirai-brand-mint: #fff7ed;
 
   /* Topic analysis */
   --color-topic-info-bg: #e5f3f0;
@@ -262,7 +262,7 @@
   }
 
   .bg-mirai-light-gradient {
-    background-image: linear-gradient(to bottom, #e2f6f3, #eef6e2);
+    background-image: linear-gradient(to bottom, #fff7ed, #ffedd5);
   }
 
   .bg-mirai-white-fade {

@@ -25,28 +25,23 @@ export const primaryLinks: FooterLink[] = [
     href: routes.home(),
   },
   {
-    label: "みらい議会とは",
-    href: EXTERNAL_LINKS.ABOUT_NOTE,
+    label: "世田谷区議会",
+    href: "https://www.city.setagaya.lg.jp/gikai/index.html",
     external: true,
   },
   {
-    label: "チームみらいについて",
-    href: EXTERNAL_LINKS.TEAM_MIRAI_ABOUT,
+    label: "本家みらい議会",
+    href: "https://gikai.team-mir.ai/",
     external: true,
   },
   {
-    label: "寄附で応援する",
-    href: EXTERNAL_LINKS.DONATION,
+    label: "ソースコード",
+    href: EXTERNAL_LINKS.GITHUB_REPO,
     external: true,
   },
 ];
 
 export const policyLinks: FooterPolicyLink[] = [
-  {
-    label: "よくあるご質問",
-    href: EXTERNAL_LINKS.FAQ,
-    external: true,
-  },
   {
     label: "利用規約",
     href: routes.terms(),
@@ -54,10 +49,6 @@ export const policyLinks: FooterPolicyLink[] = [
   {
     label: "プライバシーポリシー",
     href: routes.privacy(),
-  },
-  {
-    label: "開発者向け",
-    href: routes.developers(),
   },
   {
     label: "RSS",

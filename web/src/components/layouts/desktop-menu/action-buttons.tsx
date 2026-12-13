@@ -8,7 +8,7 @@ export function DesktopMenuActionButtons() {
   return (
     <div className="flex flex-col gap-3">
       <LinkButton
-        href={EXTERNAL_LINKS.ABOUT_NOTE}
+        href="https://www.city.setagaya.lg.jp/gikai/index.html"
         icon={{
           src: "/icons/note-icon.png",
           alt: "note",
@@ -16,19 +16,19 @@ export function DesktopMenuActionButtons() {
           height: 20,
         }}
       >
-        みらい議会とは
+        世田谷区議会
       </LinkButton>
 
       <LinkButton
-        href={EXTERNAL_LINKS.DONATION}
+        href={EXTERNAL_LINKS.GITHUB_REPO}
         icon={{
           src: "/icons/heart-icon.svg",
-          alt: "寄附",
+          alt: "ソースコード",
           width: 20,
           height: 20,
         }}
       >
-        寄附で応援する
+        ソースコードを見る
       </LinkButton>
     </div>
   );
