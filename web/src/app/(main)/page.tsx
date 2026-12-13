@@ -1,9 +1,9 @@
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 import { ComingSoonSection } from "@/components/top/coming-soon-section";
-import { TeamMirai } from "@/components/top/team-mirai";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
+import { BillCardList } from "@/features/bills/client/components/bill-list/bill-card-list";
 import { BillSearchOverlay } from "@/features/bills/client/components/bill-search-overlay";
 import { BillsByTagSection } from "@/features/bills/server/components/bills-by-tag-section";
 import { CategoryTabs } from "@/features/bills/server/components/category-tabs";
@@ -12,6 +12,7 @@ import { InterviewOpenBillSection } from "@/features/bills/server/components/int
 import { PastSessionList } from "@/features/bills/server/components/past-session-list";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
 import { getBillSearchData } from "@/features/bills/server/loaders/get-bill-search-data";
+import { getBills } from "@/features/bills/server/loaders/get-bills";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import { chatBillName } from "@/features/bills/shared/utils/chat-bill-name";
@@ -41,12 +42,14 @@ export default async function Home() {
     latestClosedSession,
     currentDifficulty,
     searchData,
+    allPublishedBills,
   ] = await Promise.all([
     loadHomeData(),
     getCurrentDietSession(japanTime),
     getLatestClosedDietSession(japanTime),
     getDifficultyLevel(),
     getBillSearchData(),
+    getBills(),
   ]);
 
   const inSession = currentSession !== null;
@@ -57,6 +60,10 @@ export default async function Home() {
     interviewOpenBills,
     inSession,
   });
+  const shownBillIds = new Set(shownBills.map((bill) => bill.id));
+  const otherBills = allPublishedBills.filter(
+    (bill) => !shownBillIds.has(bill.id)
+  );
 
   const toBillChatContext = (bill: BillWithContent) => {
     return {
@@ -115,6 +122,21 @@ export default async function Home() {
             {/* タグ別議案一覧セクション（タグに紐づく議案を全件出す） */}
             <BillsByTagSection billsByTag={tagGroups} />
 
+            {/* タグや注目設定が未登録でも、公開済みの議案は必ず一覧に載せる。 */}
+            {otherBills.length > 0 && (
+              <section className="flex flex-col gap-6">
+                <div className="flex flex-col gap-1.5">
+                  <h2 className="text-[22px] font-bold text-black">
+                    世田谷区議会の議案
+                  </h2>
+                  <p className="text-xs text-mirai-text-secondary">
+                    公開資料をもとに、議案と審議結果を紹介します
+                  </p>
+                </div>
+                <BillCardList bills={otherBills} />
+              </section>
+            )}
+
             {/* Coming soonセクション */}
             <ComingSoonSection bills={comingSoonBills} />
           </main>
@@ -143,9 +165,6 @@ export default async function Home() {
         {/* みらい議会とは セクション */}
         <About />
 
-        {/* チームみらいについて セクション */}
-        <TeamMirai />
-
         {/* 免責事項 */}
         <BillDisclaimer />
       </Container>
@@ -153,7 +172,7 @@ export default async function Home() {
       {/* チャット機能 */}
       <HomeChatClient
         currentDifficulty={currentDifficulty}
-        bills={shownBills.map(toBillChatContext)}
+        bills={[...shownBills, ...otherBills].map(toBillChatContext)}
       />
     </>
   );

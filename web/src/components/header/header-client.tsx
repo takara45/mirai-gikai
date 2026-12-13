@@ -40,15 +40,15 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
             >
               <Image
                 src="/img/logo.svg"
-                alt="みらい議会"
+                alt="世田谷議会まるわかり"
                 width={42}
                 height={36}
               />
               <Image
                 src="/img/service-logo.svg"
-                alt="みらい議会"
-                width={115}
-                height={21}
+                alt="世田谷議会まるわかり"
+                width={200}
+                height={24}
               />
             </Link>
           </div>

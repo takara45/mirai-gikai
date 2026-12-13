@@ -11,8 +11,8 @@ type FooterLinkItem = {
 
 const links: FooterLinkItem[] = [
   {
-    label: "チームみらいについて",
-    href: EXTERNAL_LINKS.TEAM_MIRAI_ABOUT,
+    label: "世田谷区議会の公式サイト",
+    href: "https://www.city.setagaya.lg.jp/gikai/index.html",
     external: true,
   },
   {
@@ -26,13 +26,13 @@ const links: FooterLinkItem[] = [
     external: false,
   },
   {
-    label: "よくあるご質問",
-    href: EXTERNAL_LINKS.FAQ,
+    label: "本家みらい議会",
+    href: "https://gikai.team-mir.ai/",
     external: true,
   },
   {
-    label: "自主制作ガイドライン",
-    href: EXTERNAL_LINKS.FORK_GUIDELINES_NOTE,
+    label: "ソースコード",
+    href: EXTERNAL_LINKS.GITHUB_REPO,
     external: true,
   },
 ];
@@ -63,7 +63,7 @@ export function DesktopMenuLinks() {
           lineHeight: "1.48em",
         }}
       >
-        © 2025 Team Mirai
+        政党チームみらい・世田谷区議会の公式サイトではありません
       </p>
     </div>
   );

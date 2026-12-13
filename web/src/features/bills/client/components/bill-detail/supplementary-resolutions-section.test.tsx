@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { SupplementaryResolutionsSection } from "./supplementary-resolutions-section";
 
 describe("SupplementaryResolutionsSection", () => {
-  it("院ごとに賛否・内容・重視した事項・理由・リンクを出す", () => {
+  it("附帯決議の賛否・内容・重視した事項・理由・リンクを出す", () => {
     render(
       <SupplementaryResolutionsSection
         resolutions={[
@@ -33,19 +33,16 @@ describe("SupplementaryResolutionsSection", () => {
       screen.getByRole("heading", { name: "📜附帯決議への賛否" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "衆議院の附帯決議" })
-    ).toBeInTheDocument();
+      screen.getAllByRole("heading", { name: "世田谷区議会の附帯決議" })
+    ).toHaveLength(2);
     expect(screen.getByText("賛成")).toBeInTheDocument();
     expect(screen.getByText("施行状況を検証すること")).toBeInTheDocument();
     expect(screen.getByText("施行後の検証")).toBeInTheDocument();
     expect(screen.getByText("必要な配慮のため")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "衆議院の附帯決議" })
+      screen.getByRole("link", { name: "世田谷区議会の附帯決議" })
     ).toHaveAttribute("href", "https://example.com/r");
 
-    expect(
-      screen.getByRole("heading", { name: "参議院の附帯決議" })
-    ).toBeInTheDocument();
     expect(screen.getByText("反対")).toBeInTheDocument();
     // 任意項目が無い院では見出しも出さない
     expect(screen.getAllByText("理由")).toHaveLength(1);
@@ -70,7 +67,7 @@ describe("SupplementaryResolutionsSection", () => {
     );
 
     expect(
-      screen.queryByRole("heading", { name: "衆議院の附帯決議" })
+      screen.queryByRole("heading", { name: "世田谷区議会の附帯決議" })
     ).not.toBeInTheDocument();
     expect(screen.getByText("賛成")).toBeInTheDocument();
   });

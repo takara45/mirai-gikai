@@ -1,11 +1,11 @@
 {
-  "name": "みらい議会",
-  "short_name": "みらい議会",
-  "description": "国会で今どんな法案が検討されているか、わかりやすく伝えるプラットフォーム",
+  "name": "世田谷議会まるわかり",
+  "short_name": "世田谷議会",
+  "description": "世田谷区議会の議案と審議結果をわかりやすく紹介する非公式サイト",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F7F4F0",
-  "theme_color": "#2aa693",
+  "theme_color": "#ea580c",
   "orientation": "portrait-primary",
   "icons": [
     {
