@@ -13,7 +13,8 @@ function billStatus(
   result: string | null
 ): "introduced" | "enacted" | "rejected" {
   if (!result) return "introduced";
-  if (/^(可決|承認|同意|認定|採択)/.test(result)) return "enacted";
+  if (/^((原案|修正)可決|可決|承認|同意|認定|採択)/.test(result))
+    return "enacted";
   if (/^(否決|不承認|不同意|不認定|不採択)/.test(result)) return "rejected";
   return "introduced";
 }
