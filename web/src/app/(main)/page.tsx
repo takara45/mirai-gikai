@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 import { ComingSoonSection } from "@/components/top/coming-soon-section";
@@ -21,6 +22,7 @@ import { HomeChatClient } from "@/features/chat/client/components/home-chat-clie
 import { CurrentDietSession } from "@/features/diet-sessions/client/components/current-diet-session";
 import { getCurrentDietSession } from "@/features/diet-sessions/server/loaders/get-current-diet-session";
 import { getLatestClosedDietSession } from "@/features/diet-sessions/server/loaders/get-latest-closed-diet-session";
+import { OfficialBillsPreview } from "@/features/setagaya-official/server/official-bills-preview";
 import { getJapanTime } from "@/lib/utils/date";
 
 /** カテゴリタブの「注目」から飛ばす先。 */
@@ -82,6 +84,12 @@ export default async function Home() {
         closedSession={latestClosedSession}
         now={japanTime}
       />
+
+      <Container className="pt-6">
+        <Suspense fallback={null}>
+          <OfficialBillsPreview />
+        </Suspense>
+      </Container>
 
       <Container>
         <div className="pt-4">
