@@ -1,0 +1,25 @@
+import { type NextRequest, NextResponse } from "next/server";
+import { syncSetagayaBills } from "@/features/setagaya-official/server/sync-bills";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+export async function GET(request: NextRequest) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) {
+    return NextResponse.json(
+      { error: "Cron secret is not configured" },
+      { status: 503 }
+    );
+  }
+  if (request.headers.get("authorization") !== `Bearer ${secret}`) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  try {
+    const result = await syncSetagayaBills();
+    return NextResponse.json({ ok: true, ...result });
+  } catch (error) {
+    console.error("Setagaya bill sync failed", error);
+    return NextResponse.json({ error: "Sync failed" }, { status: 500 });
+  }
+}
