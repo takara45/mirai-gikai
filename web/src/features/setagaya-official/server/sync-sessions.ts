@@ -1,7 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
 import { getJapanTime, toDateString } from "@/lib/utils/date";
-import { fetchOfficialSessions } from "./official-schedule";
+import { fetchOfficialSessions, shouldAddSession } from "./official-schedule";
 import type { SyncResult } from "./sync-bills";
 
 /**
@@ -9,7 +9,7 @@ import type { SyncResult } from "./sync-bills";
  * トップの「本日は会期中／閉会中」は会期の日付で決まるため、
  * 日程が公表されれば手入力なしで表示が切り替わる。
  * 既存行は名前か slug で照合し、日付だけを直す。is_active や slug は書き換えない。
- * 新しく足すのは今日以降に終わる会期だけにする（議案のない過去の会期ページを増やさない）。
+ * 新しく足す会期の決まりは shouldAddSession を参照。
  */
 export async function syncSetagayaSessions(): Promise<SyncResult> {
   const sessions = await fetchOfficialSessions();
@@ -21,6 +21,12 @@ export async function syncSetagayaSessions(): Promise<SyncResult> {
     throw new Error(`会期の照合に失敗しました: ${readError.message}`);
   const rows = existing ?? [];
   const today = toDateString(getJapanTime());
+  // 登録済みのいちばん新しい会期の終わり。足した会期もここに含め、同じ回の中でも順に判定する
+  let latestRegisteredEnd =
+    rows
+      .map((r) => r.end_date)
+      .sort()
+      .at(-1) ?? null;
 
   const counters: SyncResult = {
     checked: sessions.length,
@@ -51,7 +57,7 @@ export async function syncSetagayaSessions(): Promise<SyncResult> {
       counters.updated++;
       continue;
     }
-    if (session.endDate < today) {
+    if (!shouldAddSession(session, today, latestRegisteredEnd)) {
       counters.skipped++;
       continue;
     }
@@ -70,6 +76,8 @@ export async function syncSetagayaSessions(): Promise<SyncResult> {
       throw new Error(`${session.name} の登録に失敗しました: ${error.message}`);
     }
     counters.created++;
+    if (!latestRegisteredEnd || session.endDate > latestRegisteredEnd)
+      latestRegisteredEnd = session.endDate;
   }
   return counters;
 }
