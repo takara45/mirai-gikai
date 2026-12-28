@@ -16,6 +16,21 @@ export function getCardStatusLabel(status: BillStatusEnum): string {
   }
 }
 
+/**
+ * カードの日付の横に添える言葉を取得（例: 2026.12.4 可決）。
+ * 議決が済んだものは結果、それ以外は提出日として読ませる。
+ */
+export function getDateLineStatusLabel(status: BillStatusEnum): string {
+  switch (status) {
+    case "enacted":
+      return "可決";
+    case "rejected":
+      return "否決";
+    default:
+      return "提出";
+  }
+}
+
 /** ステータスに対応するBadgeのvariantを取得 */
 export function getStatusVariant(
   status: BillStatusEnum

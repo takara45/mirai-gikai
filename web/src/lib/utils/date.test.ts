@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { formatDate, formatDateWithDots, getJapanTime } from "./date";
+import {
+  formatDate,
+  formatDateWithDots,
+  getJapanTime,
+  toDateString,
+} from "./date";
 
 describe("formatDate", () => {
   it("formats a date string in Japanese locale", () => {
@@ -63,5 +68,12 @@ describe("getJapanTime", () => {
     expect(result.getHours()).toBe(9);
 
     vi.useRealTimers();
+  });
+});
+
+describe("toDateString", () => {
+  it("月日を2桁にそろえて YYYY-MM-DD にする", () => {
+    expect(toDateString(new Date(2027, 1, 3))).toBe("2027-02-03");
+    expect(toDateString(new Date(2026, 11, 25))).toBe("2026-12-25");
   });
 });

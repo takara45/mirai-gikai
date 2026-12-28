@@ -1,6 +1,9 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import { ChatError, ChatErrorCode } from "../../shared/types/errors";
-import { chatErrorToResponse } from "./chat-error-response";
+import {
+  anonymousSessionRequiredResponse,
+  chatErrorToResponse,
+} from "./chat-error-response";
 
 describe("chatErrorToResponse", () => {
   it("DAILY_COST_LIMIT_REACHED で 429 を返す", async () => {
@@ -39,5 +42,15 @@ describe("chatErrorToResponse", () => {
     const res = chatErrorToResponse(new Error("unexpected"));
     expect(res.status).toBe(500);
     expect(await res.text()).toContain("エラーが発生しました");
+  });
+});
+
+describe("anonymousSessionRequiredResponse", () => {
+  it("401 と、画面にそのまま出せる日本語の案内を返す", async () => {
+    const res = anonymousSessionRequiredResponse();
+    expect(res.status).toBe(401);
+    expect(await res.text()).toBe(
+      "AIに質問する準備ができませんでした。ページを再読み込みしてから、もう一度お試しください。"
+    );
   });
 });

@@ -32,3 +32,14 @@ export function chatErrorToResponse(error: unknown): Response {
     500
   );
 }
+
+/**
+ * 匿名ログインがないときの 401。
+ * 画面にそのまま出るため、利用者が読める日本語で返す。
+ */
+export function anonymousSessionRequiredResponse(): Response {
+  return textResponse(
+    "AIに質問する準備ができませんでした。ページを再読み込みしてから、もう一度お試しください。",
+    401
+  );
+}

@@ -42,7 +42,7 @@ describe("世田谷区の公式議案取り込み", () => {
 
   it("議決結果は請願の表と混ぜず、議員提出議案も取得する", () => {
     const html =
-      "<h2>議案</h2><table><caption>議案一覧</caption><tr><th>議案番号</th></tr>" +
+      "<h2>議案</h2><table><caption>議案一覧</caption><tr><th>議案番号</th><th>件名</th><th>付託先</th><th>議決日</th><th>結果</th></tr>" +
       "<tr><td>議案第94号</td><td>補正予算</td><td>委員会</td><td>12月4日</td><td>可決</td></tr>" +
       "<tr><td>議員提出議案第8号</td><td>意見書</td><td>付託省略</td><td>12月4日</td><td>否決</td></tr></table>" +
       "<h2>請願</h2><table><tr><td>議案第999号</td><td>偽の議案</td><td></td><td></td><td></td></tr></table>";

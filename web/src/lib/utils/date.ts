@@ -33,3 +33,14 @@ export function getJapanTime(): Date {
     new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" })
   );
 }
+
+/**
+ * 日付を YYYY-MM-DD にする（Date の年月日をそのまま使う）。
+ * getJapanTime() と組み合わせると日本時間の日付になる。
+ */
+export function toDateString(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
