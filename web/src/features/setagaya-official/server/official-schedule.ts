@@ -101,6 +101,23 @@ export function parseSchedulePage(html: string): OfficialSession[] {
   );
 }
 
+/**
+ * まだ登録されていない会期を新しく足すかどうか。
+ * 今日以降に終わる会期（開催中・これから）と、登録済みのいちばん新しい会期より
+ * 後に開かれた会期（直近に終わった臨時会など）を足す。
+ * それより古い会期は、議案のない会期ページを増やさないよう足さない。
+ */
+export function shouldAddSession(
+  session: Pick<OfficialSession, "startDate" | "endDate">,
+  today: string,
+  latestRegisteredEnd: string | null
+): boolean {
+  if (session.endDate >= today) return true;
+  return (
+    latestRegisteredEnd !== null && session.startDate > latestRegisteredEnd
+  );
+}
+
 /** 区議会の公式日程から、日程が確定した会期を集める */
 export async function fetchOfficialSessions(): Promise<OfficialSession[]> {
   const indexHtml = await fetchOfficialHtml(SCHEDULE_INDEX);

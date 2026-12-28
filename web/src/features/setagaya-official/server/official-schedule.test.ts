@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseScheduleIndex, parseSchedulePage } from "./official-schedule";
+import {
+  parseScheduleIndex,
+  parseSchedulePage,
+  shouldAddSession,
+} from "./official-schedule";
 
 function table(caption: string, rows: Array<[string, string]>): string {
   return `<table><caption>${caption}</caption><tr><th>月日</th><th>曜日</th><th>会議</th></tr>${rows
@@ -74,5 +78,50 @@ describe("世田谷区議会の会議日程の取り込み", () => {
       ["2月17日", "【第1回定例会初日】本会議"],
     ]);
     expect(parseSchedulePage(html)).toEqual([]);
+  });
+});
+
+describe("shouldAddSession", () => {
+  const today = "2026-12-29";
+  const latest = "2026-12-04"; // 登録済み: 令和8年第4回定例会
+
+  it("登録済みの会期より後に終わった臨時会は足す", () => {
+    expect(
+      shouldAddSession(
+        { startDate: "2026-12-22", endDate: "2026-12-22" },
+        today,
+        latest
+      )
+    ).toBe(true);
+  });
+
+  it("登録済みの会期より前の古い会期は足さない", () => {
+    expect(
+      shouldAddSession(
+        { startDate: "2026-07-06", endDate: "2026-07-06" },
+        today,
+        latest
+      )
+    ).toBe(false);
+  });
+
+  it("開催中やこれからの会期は足す", () => {
+    expect(
+      shouldAddSession(
+        { startDate: "2027-02-17", endDate: "2027-03-12" },
+        today,
+        latest
+      )
+    ).toBe(true);
+  });
+
+  it("会期が1件も登録されていなければ、過去の会期は足さない", () => {
+    expect(
+      shouldAddSession(
+        { startDate: "2026-12-22", endDate: "2026-12-22" },
+        today,
+        null
+      )
+    ).toBe(false);
   });
 });
