@@ -1,11 +1,14 @@
 import { simulateReadableStream, type UIMessage } from "ai";
-import { getChatSupabaseUser } from "@/features/chat/server/utils/supabase-server";
 import {
   type ChatMessageMetadata,
   handleChatRequest,
 } from "@/features/chat/server/services/handle-chat-request";
-import { chatErrorToResponse } from "@/features/chat/server/utils/chat-error-response";
-import { jsonResponse } from "@/lib/api/response";
+import {
+  anonymousSessionRequiredResponse,
+  chatErrorToResponse,
+} from "@/features/chat/server/utils/chat-error-response";
+import { getChatSupabaseUser } from "@/features/chat/server/utils/supabase-server";
+
 import { registerNodeTelemetry } from "@/lib/telemetry/register";
 
 async function _mockResponse(_req: Request) {
@@ -62,7 +65,7 @@ export async function POST(req: Request) {
   } = await getChatSupabaseUser();
 
   if (getUserError || !user) {
-    return jsonResponse({ error: "Anonymous session required" }, 401);
+    return anonymousSessionRequiredResponse();
   }
 
   try {

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getCardStatusLabel, getStatusVariant } from "./bill-status";
+import {
+  getCardStatusLabel,
+  getDateLineStatusLabel,
+  getStatusVariant,
+} from "./bill-status";
 
 describe("getCardStatusLabel", () => {
   it.each([
@@ -42,5 +46,17 @@ describe("getStatusVariant", () => {
 
   it("preparing → muted", () => {
     expect(getStatusVariant("preparing")).toBe("muted");
+  });
+});
+
+describe("getDateLineStatusLabel", () => {
+  it.each([
+    ["enacted", "可決"],
+    ["rejected", "否決"],
+    ["introduced", "提出"],
+    ["in_originating_house", "提出"],
+    ["preparing", "提出"],
+  ] as const)("%s → %s", (status, expected) => {
+    expect(getDateLineStatusLabel(status)).toBe(expected);
   });
 });

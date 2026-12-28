@@ -2,7 +2,7 @@ import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
 import { fetchOfficialBills, type OfficialBill } from "./official-source";
 
-type SyncResult = {
+export type SyncResult = {
   checked: number;
   created: number;
   updated: number;

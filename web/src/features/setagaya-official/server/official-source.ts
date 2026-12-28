@@ -43,7 +43,7 @@ function decodeHtml(text: string): string {
     .replace(/&#39;|&apos;/g, "'");
 }
 
-function cleanHtml(text: string): string {
+export function cleanHtml(text: string): string {
   return decodeHtml(text.replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
@@ -61,7 +61,7 @@ function officialUrl(href: string): string | null {
   }
 }
 
-function anchors(html: string): Array<{ url: string; text: string }> {
+export function anchors(html: string): Array<{ url: string; text: string }> {
   return [
     ...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi),
   ]
@@ -81,8 +81,17 @@ function sessionFromText(text: string): Omit<Session, "url"> | null {
     year,
     meeting,
     meetingType,
-    session: `令和${year}年第${meeting}回${meetingType}`,
+    session: formatSessionName(year, meeting, meetingType),
   };
+}
+
+/** 会期名の書き方（例: 令和8年第4回定例会）。会期の照合にも使うので一か所にまとめる。 */
+export function formatSessionName(
+  year: number,
+  meeting: number,
+  meetingType: "定例会" | "臨時会"
+): string {
+  return `令和${year}年第${meeting}回${meetingType}`;
 }
 
 export function parseProposalIndex(html: string): Session[] {
@@ -95,7 +104,15 @@ export function parseProposalIndex(html: string): Session[] {
       seen.add(link.url);
       return [{ ...session, url: link.url }];
     })
-    .sort((a, b) => b.year - a.year || b.meeting - a.meeting);
+    .sort((a, b) => b.year - a.year || pageNumber(b.url) - pageNumber(a.url));
+}
+
+/**
+ * 区のページ番号（例: /02252/37772.html の 37772）。作られた順に増える。
+ * 定例会と臨時会は回数を別々に数えるため、回数ではなくこの番号で新しい順に並べる。
+ */
+function pageNumber(url: string): number {
+  return Number(url.match(/\/(\d+)\.html(?:$|[?#])/)?.[1] ?? 0);
 }
 
 function billNumber(text: string): string | null {
@@ -165,7 +182,7 @@ function resultLink(html: string, session: Session): string | null {
   );
 }
 
-async function fetchOfficialHtml(url: string): Promise<string> {
+export async function fetchOfficialHtml(url: string): Promise<string> {
   const response = await fetch(url, {
     next: { revalidate: 6 * 60 * 60 },
     signal: AbortSignal.timeout(12_000),

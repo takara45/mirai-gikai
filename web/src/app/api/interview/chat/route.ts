@@ -1,11 +1,14 @@
-import { getChatSupabaseUser } from "@/features/chat/server/utils/supabase-server";
 import {
   checkSystemDailyCostLimit,
   checkSystemMonthlyCostLimit,
 } from "@/features/chat/server/services/system-cost-guard";
-import { chatErrorToResponse } from "@/features/chat/server/utils/chat-error-response";
+import {
+  anonymousSessionRequiredResponse,
+  chatErrorToResponse,
+} from "@/features/chat/server/utils/chat-error-response";
+import { getChatSupabaseUser } from "@/features/chat/server/utils/supabase-server";
 import { handleInterviewChatRequest } from "@/features/interview-session/server/services/handle-interview-chat-request";
-import { jsonResponse } from "@/lib/api/response";
+import { textResponse } from "@/lib/api/response";
 import { registerNodeTelemetry } from "@/lib/telemetry/register";
 
 export async function POST(req: Request) {
@@ -34,11 +37,14 @@ export async function POST(req: Request) {
   } = await getChatSupabaseUser();
 
   if (getUserError || !user) {
-    return jsonResponse({ error: "Anonymous session required" }, 401);
+    return anonymousSessionRequiredResponse();
   }
 
   if (!billId) {
-    return jsonResponse({ error: "billId is required" }, 400);
+    return textResponse(
+      "議案が指定されていません。ページを再読み込みしてから、もう一度お試しください。",
+      400
+    );
   }
 
   try {

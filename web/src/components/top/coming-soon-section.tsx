@@ -24,8 +24,12 @@ export function ComingSoonSection({ bills }: ComingSoonSectionProps) {
       {/* Coming soonカードリスト */}
       {bills.length === 0 ? (
         <Card>
-          <CardContent className="flex items-center justify-center py-20">
-            <p className="text-2xl font-bold text-gray-300">Coming soon</p>
+          <CardContent className="flex items-center justify-center py-10">
+            <p className="text-sm leading-relaxed text-mirai-text-secondary">
+              新しい議案は、区の公式資料が出しだい、
+              <br />
+              上の「最新の公式議案」に自動で表示されます。
+            </p>
           </CardContent>
         </Card>
       ) : (

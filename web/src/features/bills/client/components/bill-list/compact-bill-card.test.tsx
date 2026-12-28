@@ -9,7 +9,7 @@ import {
 import { CompactBillCard } from "./compact-bill-card";
 
 /** 日付の行だけを狙う。行全体に一致させて、ステータスバッジの文言と混ざらないようにする。 */
-const DATE_LINE = /^\d{4}\.\d+\.\d+ (提出|可決)$/;
+const DATE_LINE = /^\d{4}\.\d+\.\d+ (提出|可決|否決)$/;
 
 describe("CompactBillCard", () => {
   it("わかりやすいタイトルがあればそれを見出しにする", () => {
@@ -77,7 +77,20 @@ describe("CompactBillCard", () => {
     expect(screen.getByText(DATE_LINE)).toHaveTextContent("2026.2.3 可決");
   });
 
-  it("成立していなければ「提出」を添える", () => {
+  it("否決された議案の日付には「否決」を添える", () => {
+    render(
+      <CompactBillCard
+        bill={createMockBill({
+          status: "rejected",
+          submitted_date: "2026-02-03",
+        })}
+      />
+    );
+
+    expect(screen.getByText(DATE_LINE)).toHaveTextContent("2026.2.3 否決");
+  });
+
+  it("審議中なら「提出」を添える", () => {
     render(
       <CompactBillCard
         bill={createMockBill({

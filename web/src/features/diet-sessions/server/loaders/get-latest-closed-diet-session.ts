@@ -2,6 +2,7 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 import { CACHE_TAGS } from "@/lib/cache-tags";
+import { toDateString } from "@/lib/utils/date";
 import type { DietSession } from "../../shared/types";
 import { findLatestClosedDietSession } from "../repositories/diet-session-repository";
 
@@ -15,11 +16,7 @@ import { findLatestClosedDietSession } from "../repositories/diet-session-reposi
 export async function getLatestClosedDietSession(
   date: Date
 ): Promise<DietSession | null> {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-
-  return _getCachedLatestClosedDietSession(`${year}-${month}-${day}`);
+  return _getCachedLatestClosedDietSession(toDateString(date));
 }
 
 const _getCachedLatestClosedDietSession = unstable_cache(
