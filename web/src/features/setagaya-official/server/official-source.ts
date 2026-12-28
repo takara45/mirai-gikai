@@ -104,7 +104,15 @@ export function parseProposalIndex(html: string): Session[] {
       seen.add(link.url);
       return [{ ...session, url: link.url }];
     })
-    .sort((a, b) => b.year - a.year || b.meeting - a.meeting);
+    .sort((a, b) => b.year - a.year || pageNumber(b.url) - pageNumber(a.url));
+}
+
+/**
+ * 区のページ番号（例: /02252/37772.html の 37772）。作られた順に増える。
+ * 定例会と臨時会は回数を別々に数えるため、回数ではなくこの番号で新しい順に並べる。
+ */
+function pageNumber(url: string): number {
+  return Number(url.match(/\/(\d+)\.html(?:$|[?#])/)?.[1] ?? 0);
 }
 
 function billNumber(text: string): string | null {
