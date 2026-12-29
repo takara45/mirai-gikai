@@ -21,17 +21,15 @@ export function hasTextInLastStep({ steps }: { steps: StepLike[] }): boolean {
 }
 
 /**
- * suggest_interview が既に呼ばれていれば、以降のステップで使えるツールから除外する。
+ * suggest_interview が既に呼ばれていれば、以降のステップではツールを使わせない。
  * 追加ステップで再びツールだけを呼ばず、テキスト応答を書かせるため。
+ * 使えるツールを空にすると空配列が送られ、拒否する API があるため toolChoice で止める。
  */
-export function selectActiveChatTools(
-  toolNames: string[],
-  steps: StepLike[]
-): string[] {
+export function chatStepToolSettings(steps: StepLike[]): {
+  toolChoice?: "none";
+} {
   const alreadySuggested = steps.some((step) =>
     step.toolCalls.some((call) => call.toolName === SUGGEST_INTERVIEW_TOOL_NAME)
   );
-  return alreadySuggested
-    ? toolNames.filter((name) => name !== SUGGEST_INTERVIEW_TOOL_NAME)
-    : toolNames;
+  return alreadySuggested ? { toolChoice: "none" } : {};
 }

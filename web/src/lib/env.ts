@@ -14,7 +14,7 @@ if (!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
 }
 
 // 初期値は Vercel AI Gateway の無料枠（月5ドル）に収まる額にしている。
-// 1問あたり約0.0008ドルの見込みで、1人1日約35問・全体で1日約300問。
+// 1問あたり約0.001ドルの見込みで、1人1日約30問・全体で1日約250問。
 const chatDailyUserCostLimitUsdRaw =
   process.env.CHAT_DAILY_USER_COST_LIMIT_USD ||
   process.env.CHAT_DAILY_COST_LIMIT_USD ||

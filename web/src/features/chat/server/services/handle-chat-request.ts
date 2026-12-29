@@ -28,8 +28,8 @@ import { chatStreamErrorMessage } from "@/features/chat/server/utils/chat-stream
 import { extractGatewayCost } from "@/features/chat/server/utils/extract-gateway-cost";
 import {
   CHAT_MAX_STEPS,
+  chatStepToolSettings,
   hasTextInLastStep,
-  selectActiveChatTools,
 } from "@/features/chat/server/utils/chat-step-control";
 import { findPublicInterviewConfigByBillId } from "@/features/interview-config/server/repositories/interview-config-repository";
 import { env } from "@/lib/env";
@@ -68,8 +68,11 @@ export type HandleChatDeps = {
   model?: LanguageModel;
 };
 
-/** 1回の応答の出力上限。無料枠を1つの質問で使いすぎないようにする */
-const CHAT_MAX_OUTPUT_TOKENS = 2000;
+/**
+ * 1回の応答の出力上限。無料枠を1つの質問で使いすぎないようにする。
+ * モデルの思考（reasoning）も出力に数えるため、本文の目安より多めに取る。
+ */
+const CHAT_MAX_OUTPUT_TOKENS = 3000;
 
 type ChatUsageMetadata =
   Database["public"]["Tables"]["chat_usage_events"]["Insert"]["metadata"];
@@ -135,7 +138,6 @@ export async function handleChatRequest({
 
   // Build tools configuration
   const tools = buildTools(shouldSuggestInterview);
-  const toolNames = Object.keys(tools);
 
   // Generate streaming response
   try {
@@ -147,9 +149,7 @@ export async function handleChatRequest({
       maxOutputTokens: CHAT_MAX_OUTPUT_TOKENS,
       // ツール呼び出しのみでテキストが無い場合は、もう1ステップ回して応答文を生成させる
       stopWhen: [stepCountIs(CHAT_MAX_STEPS), hasTextInLastStep],
-      prepareStep: ({ steps }) => ({
-        activeTools: selectActiveChatTools(toolNames, steps),
-      }),
+      prepareStep: ({ steps }) => chatStepToolSettings(steps),
       onFinish: async (event) => {
         try {
           const providerCost = extractGatewayCost(event.steps);
