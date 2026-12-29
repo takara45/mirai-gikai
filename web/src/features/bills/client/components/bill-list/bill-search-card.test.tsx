@@ -105,6 +105,18 @@ describe("BillSearchCard", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("議決済みなら日付の横に議決結果を出す", () => {
+    render(
+      <BillSearchCard
+        bill={createMockBill({
+          submitted_date: "2026-12-22",
+          status: "enacted",
+        })}
+      />
+    );
+    expect(screen.getByText("2026.12.22 可決")).toBeInTheDocument();
+  });
+
   it("タグ・受付中・回答数が無ければ下の段ごと出さない", () => {
     render(
       <BillSearchCard

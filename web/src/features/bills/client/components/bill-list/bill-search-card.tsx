@@ -6,6 +6,7 @@ import { routes } from "@/lib/routes";
 import { formatDateWithDots } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { getArticleReviewState } from "../../../shared/utils/article-review-state";
+import { getDateLineStatusLabel } from "../../../shared/utils/bill-status";
 import { ReviewCompleteBadge } from "../bill-detail/review-status-banner";
 import { BillPill } from "./bill-pill";
 import { BillProposalTypeBadge } from "./bill-proposal-type-badge";
@@ -59,7 +60,8 @@ export function BillSearchCard({ bill }: { bill: BillWithContent }) {
               </div>
               {bill.submitted_date && (
                 <span className="text-xs font-medium text-mirai-text-muted">
-                  {formatDateWithDots(bill.submitted_date)} 提出
+                  {formatDateWithDots(bill.submitted_date)}{" "}
+                  {getDateLineStatusLabel(bill.status)}
                 </span>
               )}
             </div>

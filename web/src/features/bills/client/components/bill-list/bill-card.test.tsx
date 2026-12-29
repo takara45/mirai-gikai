@@ -145,6 +145,30 @@ describe("BillCard", () => {
     expect(container.querySelector("time")).toHaveTextContent("2026.2.3 提出");
   });
 
+  it("議決済みなら日付の横に提出ではなく議決結果を出す", () => {
+    const { container, rerender } = render(
+      <BillCard
+        bill={createMockBill({
+          submitted_date: "2026-12-22",
+          status: "enacted",
+        })}
+      />
+    );
+    expect(container.querySelector("time")).toHaveTextContent(
+      "2026.12.22 可決"
+    );
+
+    rerender(
+      <BillCard
+        bill={createMockBill({
+          submitted_date: "2026-12-04",
+          status: "rejected",
+        })}
+      />
+    );
+    expect(container.querySelector("time")).toHaveTextContent("2026.12.4 否決");
+  });
+
   /*
     日付そのものの有無で見る。文字列で否定すると、同じカードにある
     ステータスバッジの「法案提出前」「法案成立」まで拾ってしまう。
