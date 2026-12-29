@@ -62,4 +62,10 @@ describe("buildBillChatSystemHardPrompt", () => {
     expect(result).toContain("Web検索を使えません");
     expect(result).not.toContain("Web検索ツール");
   });
+
+  it("公式サイトをMarkdownのリンクで案内させる", () => {
+    expect(buildBillChatSystemHardPrompt("a", "b", "c", "d")).toContain(
+      "[世田谷区議会の公式サイト](https://www.city.setagaya.lg.jp/gikai/index.html)"
+    );
+  });
 });
