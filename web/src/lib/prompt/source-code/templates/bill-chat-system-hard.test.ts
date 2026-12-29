@@ -68,4 +68,10 @@ describe("buildBillChatSystemHardPrompt", () => {
       "[世田谷区議会の公式サイト](https://www.city.setagaya.lg.jp/gikai/index.html)"
     );
   });
+
+  it("自分で計算した数字を書かせない", () => {
+    expect(buildBillChatSystemHardPrompt("a", "b", "c", "d")).toContain(
+      "自分で計算した数字"
+    );
+  });
 });
