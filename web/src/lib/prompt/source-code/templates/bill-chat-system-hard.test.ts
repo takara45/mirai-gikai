@@ -48,4 +48,18 @@ describe("buildBillChatSystemHardPrompt", () => {
 
     expect(result).not.toContain("<knowledge_source>");
   });
+
+  it("審議状況が埋め込まれ、無いときは不明になる", () => {
+    const build = buildBillChatSystemHardPrompt;
+
+    expect(build("a", "b", "c", "d", "", "可決")).toContain("審議状況: 可決");
+    expect(build("a", "b", "c", "d")).toContain("審議状況: 不明");
+  });
+
+  it("サイト内のデータだけで答え、Web検索を案内しない", () => {
+    const result = buildBillChatSystemHardPrompt("a", "b", "c", "d");
+
+    expect(result).toContain("Web検索を使えません");
+    expect(result).not.toContain("Web検索ツール");
+  });
 });

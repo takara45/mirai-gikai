@@ -8,6 +8,7 @@ interface HomeChatClientProps {
   bills: Array<{
     name: string;
     summary?: string;
+    status?: string;
     tags?: string[];
     isFeatured?: boolean;
   }>;

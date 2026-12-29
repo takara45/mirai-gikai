@@ -44,6 +44,12 @@ export function isKnownModel(model: string): model is AiModel {
   return KNOWN_MODELS.has(model);
 }
 
+/**
+ * 議案チャットのデフォルトモデル。
+ * Vercel AI Gateway の無料枠で使えるモデルに限る（gpt-5.4-mini-fast 等は対象外）。
+ * 対象の一覧: https://vercel.com/ai-gateway/models?freeTier=true
+ */
+export const DEFAULT_CHAT_MODEL = AI_MODELS.gemma4_26b_a4b;
 /** インタビューチャットのデフォルトモデル */
 export const DEFAULT_INTERVIEW_CHAT_MODEL = AI_MODELS.claude_haiku_4_5;
 /** モデレーション評価のデフォルトモデル */

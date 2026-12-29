@@ -2,8 +2,8 @@ import {
   COMMON_RULES,
   MIRAI_GIKAI_OVERVIEW,
   PLAN_2026,
+  SITE_DATA_ONLY_RULES,
   TEAM_MIRAI_OVERVIEW,
-  WEB_SEARCH_RULES,
 } from "./shared-sections";
 
 /**
@@ -36,7 +36,7 @@ ${billSummary}
 
 ${COMMON_RULES}
 
-${WEB_SEARCH_RULES}
+${SITE_DATA_ONLY_RULES}
 
 以降、ユーザーから質問が来たら、この背景情報をもとに丁寧に応えるようにしてください。`;
 }
