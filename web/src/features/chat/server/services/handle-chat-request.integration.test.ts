@@ -341,9 +341,7 @@ describe("handleChatRequest 統合テスト", () => {
 
       expect(mockModel.doStreamCalls).toHaveLength(2);
       // 2ステップ目では suggest_interview を再度呼べないようにする
-      const secondStepTools =
-        mockModel.doStreamCalls[1]?.tools?.map((t) => t.name) ?? [];
-      expect(secondStepTools).not.toContain(SUGGEST_INTERVIEW_TOOL_NAME);
+      expect(mockModel.doStreamCalls[1]?.toolChoice).toEqual({ type: "none" });
       expect(content).toContain(SUGGEST_INTERVIEW_TOOL_NAME);
       expect(content).toContain("ぜひインタビューで意見をお聞かせください。");
     });

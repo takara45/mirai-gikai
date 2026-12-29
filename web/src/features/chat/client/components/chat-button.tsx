@@ -31,6 +31,7 @@ interface ChatButtonProps {
     bills?: Array<{
       name: string;
       summary?: string;
+      status?: string;
       tags?: string[];
       isFeatured?: boolean;
     }>;

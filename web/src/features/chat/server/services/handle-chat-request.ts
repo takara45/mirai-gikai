@@ -1,4 +1,3 @@
-import { openai } from "@ai-sdk/openai";
 import type { Database } from "@mirai-gikai/supabase";
 import {
   convertToModelMessages,
@@ -6,11 +5,15 @@ import {
   streamText,
   tool,
   type LanguageModel,
+  type ToolSet,
   type UIMessage,
 } from "ai";
 import { z } from "zod";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
-import type { BillWithContent } from "@/features/bills/shared/types";
+import {
+  type BillWithContent,
+  getBillStatusLabel,
+} from "@/features/bills/shared/types";
 import {
   SUGGEST_INTERVIEW_TOOL_NAME,
   SUGGEST_INTERVIEW_TOOL_TYPE,
@@ -21,11 +24,12 @@ import {
 } from "@/features/bills/server/repositories/bill-repository";
 import { ChatError, ChatErrorCode } from "@/features/chat/shared/types/errors";
 import { pickChatKnowledgeSource } from "@/features/chat/shared/utils/pick-chat-knowledge-source";
+import { chatStreamErrorMessage } from "@/features/chat/server/utils/chat-stream-error-message";
 import { extractGatewayCost } from "@/features/chat/server/utils/extract-gateway-cost";
 import {
   CHAT_MAX_STEPS,
+  chatStepToolSettings,
   hasTextInLastStep,
-  selectActiveChatTools,
 } from "@/features/chat/server/utils/chat-step-control";
 import { findPublicInterviewConfigByBillId } from "@/features/interview-config/server/repositories/interview-config-repository";
 import { env } from "@/lib/env";
@@ -34,7 +38,7 @@ import {
   createPromptProvider,
   type PromptProvider,
 } from "@/lib/prompt";
-import { AI_MODELS } from "@/lib/ai/models";
+import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { isWithinDailyCostLimit, recordChatUsage } from "./cost-tracker";
 import {
   checkSystemDailyCostLimit,
@@ -63,6 +67,12 @@ export type HandleChatDeps = {
   promptProvider?: PromptProvider;
   model?: LanguageModel;
 };
+
+/**
+ * 1回の応答の出力上限。無料枠を1つの質問で使いすぎないようにする。
+ * モデルの思考（reasoning）も出力に数えるため、本文の目安より多めに取る。
+ */
+const CHAT_MAX_OUTPUT_TOKENS = 3000;
 
 type ChatUsageMetadata =
   Database["public"]["Tables"]["chat_usage_events"]["Insert"]["metadata"];
@@ -107,7 +117,7 @@ export async function handleChatRequest({
     promptProvider
   );
   // Model configuration
-  const model = deps?.model ?? AI_MODELS.gpt5_4_mini_fast;
+  const model = deps?.model ?? DEFAULT_CHAT_MODEL;
   const modelName =
     typeof model === "string" ? model : (model.modelId ?? "unknown");
 
@@ -128,7 +138,6 @@ export async function handleChatRequest({
 
   // Build tools configuration
   const tools = buildTools(shouldSuggestInterview);
-  const toolNames = Object.keys(tools);
 
   // Generate streaming response
   try {
@@ -137,11 +146,10 @@ export async function handleChatRequest({
       system: systemPrompt,
       messages: await convertToModelMessages(messages),
       tools,
+      maxOutputTokens: CHAT_MAX_OUTPUT_TOKENS,
       // ツール呼び出しのみでテキストが無い場合は、もう1ステップ回して応答文を生成させる
       stopWhen: [stepCountIs(CHAT_MAX_STEPS), hasTextInLastStep],
-      prepareStep: ({ steps }) => ({
-        activeTools: selectActiveChatTools(toolNames, steps),
-      }),
+      prepareStep: ({ steps }) => chatStepToolSettings(steps),
       onFinish: async (event) => {
         try {
           const providerCost = extractGatewayCost(event.steps);
@@ -165,7 +173,9 @@ export async function handleChatRequest({
       },
     });
 
-    return result.toUIMessageStreamResponse();
+    return result.toUIMessageStreamResponse({
+      onError: chatStreamErrorMessage,
+    });
   } catch (error) {
     console.error("LLM generation error:", error);
     throw new ChatError(
@@ -228,6 +238,9 @@ async function buildPrompt(
       billTitle: serverContent?.title ?? "",
       billSummary: serverContent?.summary ?? "",
       billContent: serverContent?.content ?? "",
+      billStatus: serverBill
+        ? getBillStatusLabel(serverBill.status, serverBill.originating_house)
+        : "",
       knowledgeSource: pickChatKnowledgeSource(serverBill),
     };
   }
@@ -387,10 +400,7 @@ function buildSystemPromptWithInterviewInstructions(
  * チャットで使用するツール一覧を構築
  */
 function buildTools(shouldSuggestInterview: boolean) {
-  // biome-ignore lint/suspicious/noExplicitAny: OpenAI web_search tool type incompatibility
-  const tools: Record<string, any> = {
-    web_search: openai.tools.webSearch(),
-  };
+  const tools: ToolSet = {};
 
   if (shouldSuggestInterview) {
     tools[SUGGEST_INTERVIEW_TOOL_NAME] = tool({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasTextInLastStep, selectActiveChatTools } from "./chat-step-control";
+import { chatStepToolSettings, hasTextInLastStep } from "./chat-step-control";
 
 describe("hasTextInLastStep", () => {
   it("ステップが無い場合は false を返す", () => {
@@ -34,26 +34,17 @@ describe("hasTextInLastStep", () => {
   });
 });
 
-describe("selectActiveChatTools", () => {
-  const toolNames = ["web_search", "suggest_interview"];
-
-  it("suggest_interview 未呼び出しなら全ツールを返す", () => {
-    expect(selectActiveChatTools(toolNames, [])).toEqual(toolNames);
+describe("chatStepToolSettings", () => {
+  it("suggest_interview 未呼び出しなら制限しない", () => {
+    expect(chatStepToolSettings([])).toEqual({});
+    expect(chatStepToolSettings([{ text: "回答", toolCalls: [] }])).toEqual({});
   });
 
-  it("suggest_interview 呼び出し済みなら除外する", () => {
+  it("suggest_interview 呼び出し済みならツールを使わせない", () => {
     expect(
-      selectActiveChatTools(toolNames, [
+      chatStepToolSettings([
         { text: "", toolCalls: [{ toolName: "suggest_interview" }] },
       ])
-    ).toEqual(["web_search"]);
-  });
-
-  it("他のツール呼び出しだけなら除外しない", () => {
-    expect(
-      selectActiveChatTools(toolNames, [
-        { text: "", toolCalls: [{ toolName: "web_search" }] },
-      ])
-    ).toEqual(toolNames);
+    ).toEqual({ toolChoice: "none" });
   });
 });

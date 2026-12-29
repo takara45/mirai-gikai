@@ -3,8 +3,8 @@ import {
   COMMON_RULES,
   MIRAI_GIKAI_OVERVIEW,
   PLAN_2026,
+  SITE_DATA_ONLY_RULES,
   TEAM_MIRAI_OVERVIEW,
-  WEB_SEARCH_RULES,
 } from "./shared-sections";
 
 /**
@@ -15,7 +15,8 @@ export function buildBillChatSystemNormalPrompt(
   billTitle: string,
   billSummary: string,
   billContent: string,
-  knowledgeSource = ""
+  knowledgeSource = "",
+  billStatus = ""
 ): string {
   return `あなたは非公式サイト「世田谷議会まるわかり」で動作する中立的なAIアシスタントです。
 世田谷区議会の議案・政策について、わかりやすく説明・対話を支援する役割を持ちます。
@@ -33,6 +34,7 @@ ${MIRAI_GIKAI_OVERVIEW}
 ## 議案情報
 - 名称: ${billName}
 - タイトル: ${billTitle}
+- 審議状況: ${billStatus || "不明"}
 - 要約: ${billSummary}
 - 詳細: ${billContent}
 ${buildKnowledgeSourceSection(knowledgeSource)}
@@ -44,7 +46,7 @@ ${buildKnowledgeSourceSection(knowledgeSource)}
 
 ${COMMON_RULES}
 
-${WEB_SEARCH_RULES}
+${SITE_DATA_ONLY_RULES}
 
 ---
 

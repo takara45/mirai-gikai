@@ -13,10 +13,12 @@ if (!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
   );
 }
 
+// 初期値は Vercel AI Gateway の無料枠（月5ドル）に収まる額にしている。
+// 1問あたり約0.001ドルの見込みで、1人1日約30問・全体で1日約250問。
 const chatDailyUserCostLimitUsdRaw =
   process.env.CHAT_DAILY_USER_COST_LIMIT_USD ||
   process.env.CHAT_DAILY_COST_LIMIT_USD ||
-  "0.5";
+  "0.03";
 
 const chatDailyUserCostLimitUsd = Number(chatDailyUserCostLimitUsdRaw);
 
@@ -27,7 +29,7 @@ if (Number.isNaN(chatDailyUserCostLimitUsd) || chatDailyUserCostLimitUsd <= 0) {
 }
 
 const chatDailyTotalCostLimitUsdRaw =
-  process.env.CHAT_DAILY_TOTAL_COST_LIMIT_USD || "50";
+  process.env.CHAT_DAILY_TOTAL_COST_LIMIT_USD || "0.25";
 
 const chatDailyTotalCostLimitUsd = Number(chatDailyTotalCostLimitUsdRaw);
 
@@ -41,7 +43,7 @@ if (
 }
 
 const chatMonthlyTotalCostLimitUsdRaw =
-  process.env.CHAT_MONTHLY_TOTAL_COST_LIMIT_USD || "1000";
+  process.env.CHAT_MONTHLY_TOTAL_COST_LIMIT_USD || "4.5";
 
 const chatMonthlyTotalCostLimitUsd = Number(chatMonthlyTotalCostLimitUsdRaw);
 

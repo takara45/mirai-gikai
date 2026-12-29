@@ -15,7 +15,10 @@ import { PreviousSessionSection } from "@/features/bills/server/components/previ
 import { getBillSearchData } from "@/features/bills/server/loaders/get-bill-search-data";
 import { getBills } from "@/features/bills/server/loaders/get-bills";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
-import type { BillWithContent } from "@/features/bills/shared/types";
+import {
+  type BillWithContent,
+  getBillStatusLabel,
+} from "@/features/bills/shared/types";
 import { chatBillName } from "@/features/bills/shared/utils/chat-bill-name";
 import { pickHomeSections } from "@/features/bills/shared/utils/pick-home-sections";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
@@ -71,6 +74,7 @@ export default async function Home() {
     return {
       name: chatBillName(bill),
       summary: bill.bill_content?.summary,
+      status: getBillStatusLabel(bill.status, bill.originating_house),
       tags: bill.tags?.map((tag) => tag.label) || [],
       isFeatured: featuredBillIds.has(bill.id),
     };

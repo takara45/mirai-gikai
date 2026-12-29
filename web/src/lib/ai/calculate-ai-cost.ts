@@ -105,8 +105,8 @@ export const modelPricing: Record<string, ModelPricing> = {
     outputTokensPerMillionUsd: 3.75,
   },
   [AI_MODELS.gemma4_26b_a4b]: {
-    inputTokensPerMillionUsd: 0.06,
-    outputTokensPerMillionUsd: 0.33,
+    inputTokensPerMillionUsd: 0.15,
+    outputTokensPerMillionUsd: 0.6,
   },
   // --- Anthropic ---
   [AI_MODELS.claude_haiku_4_5]: {
