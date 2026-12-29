@@ -1,6 +1,9 @@
+import { revalidateTag } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
+import { syncAiArticles } from "@/features/setagaya-official/server/sync-ai-articles";
 import { syncSetagayaBills } from "@/features/setagaya-official/server/sync-bills";
 import { syncSetagayaSessions } from "@/features/setagaya-official/server/sync-sessions";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -21,12 +24,22 @@ export async function GET(request: NextRequest) {
     syncSetagayaBills(),
     syncSetagayaSessions(),
   ]);
-  const ok = bills.status === "fulfilled" && sessions.status === "fulfilled";
+  // 記事は取り込んだ議案と会期に紐付けるので、両方が終わってから入れる。
+  const [articles] = await Promise.allSettled([syncAiArticles()]);
+  if (
+    articles.status === "fulfilled" &&
+    articles.value.created + articles.value.updated > 0
+  )
+    revalidateTag(CACHE_TAGS.BILLS);
+  const ok = [bills, sessions, articles].every(
+    (result) => result.status === "fulfilled"
+  );
   return NextResponse.json(
     {
       ok,
       bills: settledResult(bills, "Setagaya bill sync failed"),
       sessions: settledResult(sessions, "Setagaya session sync failed"),
+      articles: settledResult(articles, "AI article sync failed"),
     },
     { status: ok ? 200 : 500 }
   );
