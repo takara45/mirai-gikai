@@ -132,6 +132,12 @@
 }
 
 :root {
+  /* フォント本体は layout.tsx で読み込む @fontsource-variable のファイル */
+  --font-noto-sans-jp:
+    "Noto Sans JP Variable", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-noto-serif-jp:
+    "Noto Serif JP Variable", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-lexend-giga: "Lexend Giga Variable";
   --radius: 0.625rem;
   --background: #f7f4ee;
   --foreground: oklch(0.145 0 0);

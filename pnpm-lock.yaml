@@ -281,6 +281,15 @@ importers:
       '@ai-sdk/react':
         specifier: ^4.0.0
         version: 4.0.150(react@19.3.1)(zod@4.6.6)
+      '@fontsource-variable/lexend-giga':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource-variable/noto-sans-jp':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource-variable/noto-serif-jp':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@mirai-gikai/shared':
         specifier: workspace:*
         version: link:../packages/shared
@@ -1159,6 +1168,15 @@ packages:
 
   '@floating-ui/vue@1.1.9':
     resolution: {integrity: sha512-BfNqNW6KA83Nexspgb9DZuz578R7HT8MZw1CfK9I6Ah4QReNWEJsXWHN+SdmOVLNGmTPDi+fDT535Df5PzMLbQ==}
+
+  '@fontsource-variable/lexend-giga@6.0.1':
+    resolution: {integrity: sha512-kY59MQfm549EyrQL8ia3juhmAzK/RoDhkFRgJ/WpR/e0E1SMoCTE84teAx9g4LWfMfjtEJLS4YOmuOcO6fBUpw==}
+
+  '@fontsource-variable/noto-sans-jp@6.0.1':
+    resolution: {integrity: sha512-kb9740Yiw2GVmFrVT9wXOgDYWzOdd2MvpFECIf4QoY7e7SxZi0re1Txdz5ZESQ6+qw4O15auxJgV0V2tsddpUw==}
+
+  '@fontsource-variable/noto-serif-jp@6.0.1':
+    resolution: {integrity: sha512-ZI6N47bxIDWXyQhzdJXCUQU6L/is+OaNYmpr+Gkfc2TX7tmle0yiOHBA8c2f+uzEYrKfF8NDgxW6kbQlaBvdRQ==}
 
   '@grpc/grpc-js@1.14.6':
     resolution: {integrity: sha512-SgC/B3/VZ8lTyOZ4Cwk6f1skWhmkNAaVfiX90qd5u1rRXGKk1//8FTUEN9GvOUq7rfWIqAYkA3CoyumYVpOS6g==}
@@ -6299,6 +6317,12 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
+  '@fontsource-variable/lexend-giga@6.0.1': {}
+
+  '@fontsource-variable/noto-sans-jp@6.0.1': {}
+
+  '@fontsource-variable/noto-serif-jp@6.0.1': {}
+
   '@grpc/grpc-js@1.14.6':
     dependencies:
       '@grpc/proto-loader': 0.8.0
@@ -8263,7 +8287,7 @@ snapshots:
       obug: 2.2.1
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.13.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0)(vite@7.3.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.20.6)(yaml@2.9.0))
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.28)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0)(vite@7.3.8(@types/node@20.19.28)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.20.6)(yaml@2.9.0))
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -8325,7 +8349,7 @@ snapshots:
       sirv: 3.0.2
       tinyglobby: 0.2.15
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.13.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0)(vite@7.3.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.20.6)(yaml@2.9.0))
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.28)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(jsdom@28.1.0)(vite@7.3.8(@types/node@20.19.28)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.20.6)(yaml@2.9.0))
 
   '@vitest/utils@4.1.12':
     dependencies:
